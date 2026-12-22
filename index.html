@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تکین | فروشگاه تجهیزات گیمینگ</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#">
+      <span>تکین</span>
+    </a>
+
+    <nav>
+      <a href="#">خانه</a>
+      <a href="#categories">دسته‌بندی‌ها</a>
+      <a href="#products">محصولات</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+
+<div class="header-actions">
+  <button class="login-btn" onclick="showLogin()">
+    ورود / ثبت‌نام
+  </button>
+
+ <button class="post-btn" onclick="goToDashboard()">
+  + ثبت آگهی رایگان
+</button>
+</div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-content">
+      <span class="tagline">فروشگاه تخصصی تجهیزات گیمینگ</span>
+      <h1>ستاپ حرفه‌ای تو<br>از اینجا شروع می‌شه.</h1>
+      <p>تجهیزات گیمینگ و لوازم جانبی کامپیوتر با انتخابی هوشمندانه و تجربه خریدی متفاوت.</p>
+      <a href="#products" class="main-btn">مشاهده محصولات ←</a>
+    </div>
+
+    <div class="hero-logo">
+
+      <span>تکین</span>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="section-title">
+      <h2>دسته‌بندی محصولات</h2>
+      <p>تجهیزات مورد نیاز برای ستاپ تو</p>
+    </div>
+
+    <div class="categories">
+      <a href="#products" class="category">🖱️ <span>موس گیمینگ</span></a>
+      <a href="#products" class="category">⌨️ <span>کیبورد</span></a>
+      <a href="#products" class="category">🎧 <span>هدست</span></a>
+      <a href="#products" class="category">🎮 <span>لوازم جانبی</span></a>
+    </div>
+  </section>
+
+  <section id="products">
+    <div class="search-box">
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="نام محصول مورد نظر را جست‌وجو کن..."
+  >
+  <button onclick="searchProducts()">جست‌وجو</button>
+</div>
+    <div class="section-title">
+      <h2>محصولات منتخب</h2>
+      <p>انتخاب‌های ویژه فروشگاه تکین</p>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <div class="product-image">🖱️</div>
+        <h3>موس گیمینگ</h3>
+        <p>طراحی ارگونومیک و دقیق</p>
+        <strong>۱,۲۹۰,۰۰۰ تومان</strong>
+        <button onclick="addToCart('موس گیمینگ')">افزودن به سبد</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">⌨️</div>
+        <h3>کیبورد مکانیکال</h3>
+        <p>تجربه تایپ حرفه‌ای</p>
+        <strong>۳,۸۵۰,۰۰۰ تومان</strong>
+        <button onclick="addToCart('کیبورد مکانیکال')">افزودن به سبد</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">🎧</div>
+        <h3>هدست گیمینگ</h3>
+        <p>صدای شفاف و طراحی جذاب</p>
+        <strong>۲,۴۵۰,۰۰۰ تومان</strong>
+        <button onclick="addToCart('هدست گیمینگ')">افزودن به سبد</button>
+      </article>
+
+      <article class="product">
+        <div class="product-image">🎮</div>
+        <h3>دسته بازی</h3>
+        <p>مناسب بازی‌های کامپیوتری</p>
+        <strong>۱,۹۵۰,۰۰۰ تومان</strong>
+        <button onclick="addToCart('دسته بازی')">افزودن به سبد</button>
+      </article>
+    </div>
+   </section>
+
+  <!-- آگهی‌های فروشندگان -->
+  <section id="seller-products" style="margin-top:50px">
+    <div class="section-title">
+      <h2>آگهی‌های فروشندگان</h2>
+      <p>جدیدترین محصولات ثبت‌شده در تکین</p>
+    </div>
+
+    <div id="seller-products-list" class="products">
+      <p>هنوز محصولی ثبت نشده است.</p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <h2>تکین، انتخابی برای حرفه‌ای‌ها</h2>
+    <p>ما به دنبال تجربه‌ای بهتر در دنیای تکنولوژی و گیمینگ هستیم.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <h2>تکین</h2>
+    <p>دنیای تجهیزات گیمینگ و کامپیوتر</p>
+    <small>© تمامی حقوق محفوظ است.</small>
+  </div>
+</footer>
+
+<div class="modal" id="login-modal">
+  <div class="modal-box">
+    <button class="close-modal" onclick="closeLogin()">×</button>
+
+    <h2>ورود به تکین</h2>
+    <p>برای ثبت آگهی و مدیریت محصولات وارد حساب شو.</p>
+
+    <label for="phone">شماره موبایل</label>
+
+    <div class="phone-input">
+      <span>+98</span>
+      <input
+        id="phone"
+        type="tel"
+        placeholder="9123456789"
+        maxlength="10"
+        inputmode="numeric"
+      >
+    </div>
+
+    <button class="send-code-btn" onclick="sendCode()">
+      دریافت کد تأیید
+    </button>
+
+    <p id="login-message"></p>
+    <input id="verify-code" type="number" placeholder="کد تأیید" style="display:none">
+<button id="verify-btn" onclick="verifyCode()" style="display:none">
+  تأیید و ورود
+</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

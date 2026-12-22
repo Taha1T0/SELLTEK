@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل فروشنده | تکین</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="index.html">تکین</a>
+    <a class="login-btn" href="index.html">بازگشت به سایت</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="about" style="margin-top:40px">
+    <h2>پنل فروشنده</h2>
+    <p>مدیریت آگهی‌ها و محصولات شما</p>
+  </section>
+
+  <section style="margin-top:35px">
+    <div class="section-title">
+      <h2>مدیریت آگهی‌ها</h2>
+      <p>آگهی‌های ثبت‌شده شما</p>
+    </div>
+
+    <div class="products">
+      <article class="product">
+        <div class="product-image">📦</div>
+        <h3>هنوز آگهی ثبت نکرده‌اید</h3>
+        <p>اولین محصول خود را به تکین اضافه کنید.</p>
+        <button onclick="showAdForm()">ثبت آگهی جدید</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="ad-form" class="about" style="display:none">
+    <h2>ثبت آگهی جدید</h2>
+
+    
+<form id="listing-form">
+
+  <label>نام محصول</label>
+  <input id="ad-title" required placeholder="مثلاً موس گیمینگ">
+
+  <label>دسته‌بندی محصول</label>
+  <select id="ad-category" required>
+    <option value="">انتخاب دسته‌بندی</option>
+    <option value="موس گیمینگ">موس گیمینگ</option>
+    <option value="کیبورد">کیبورد</option>
+    <option value="هدست">هدست</option>
+    <option value="لوازم جانبی">لوازم جانبی</option>
+    <option value="قطعات کامپیوتر">قطعات کامپیوتر</option>
+  </select>
+
+  <label>قیمت (تومان)</label>
+  <input id="ad-price" type="number" min="1" required placeholder="مثلاً 1500000">
+
+  <label>تصویر محصول</label>
+  <input id="ad-image" type="file" accept="image/*">
+
+  <label>توضیحات</label>
+  <textarea id="ad-description" required placeholder="مشخصات محصول..."></textarea>
+
+  <button class="post-btn" type="submit">ثبت آگهی</button>
+
+</form>
