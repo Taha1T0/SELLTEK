@@ -739,3 +739,60 @@ a {
   font-weight: 800;
   cursor: pointer;
 }
+
+/* Fix seller advertisements text */
+#seller-products-list {
+  color: #f1f5f9;
+}
+
+#seller-products-list p,
+#seller-products-list h3,
+#seller-products-list span {
+  color: #f1f5f9;
+}
+
+#seller-products-list .product {
+  background: #171c29;
+  color: #f1f5f9;
+}
+
+#seller-products-list .product strong {
+  color: #00d9a5;
+}
+
+/* Final seller section color fix */
+#seller-products-list {
+  background: #171c29;
+  color: #f1f5f9 !important;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+#seller-products-list p {
+  color: #f1f5f9 !important;
+}
+
+#seller-products-list h3 {
+  color: #ffffff !important;
+}
+
+#seller-products-list .product {
+  background: #20283a;
+  color: #ffffff;
+}
+
+#seller-products-list .product p {
+  color: #cbd5e1 !important;
+}
+/* Fix product card text colors */
+.product h3 {
+  color: #ffffff !important;
+}
+
+.product p {
+  color: #cbd5e1 !important;
+}
+
+.product strong {
+  color: #00d9a5 !important;
+}
