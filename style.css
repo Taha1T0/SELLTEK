@@ -961,3 +961,155 @@ a {
   object-fit: contain;
   display: block;
 }
+/* ===== SELLTEK BLUE SELLER ADS ===== */
+
+:root {
+  --accent: #3b82f6;
+  --accent-dark: #2563eb;
+  --card-bg: #080d18;
+}
+
+/* پس‌زمینه بخش آگهی‌ها */
+#seller-products-list {
+  background: transparent !important;
+  color: #ffffff !important;
+  padding: 0;
+}
+
+/* کارت آگهی */
+#seller-products-list .product {
+  background: #080d18 !important;
+  color: #ffffff !important;
+  border: 1px solid #263b61;
+  border-radius: 20px;
+  padding: 20px;
+  transition: .3s ease;
+}
+
+/* افکت هنگام رفتن موس روی آگهی */
+#seller-products-list .product:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, .2);
+}
+
+/* عنوان */
+#seller-products-list .product h3 {
+  color: #ffffff !important;
+}
+
+/* توضیحات */
+#seller-products-list .product p {
+  color: #cbd5e1 !important;
+}
+
+/* قیمت */
+#seller-products-list .product strong {
+  color: #60a5fa !important;
+}
+
+/* دکمه آگهی */
+#seller-products-list .product button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none;
+  border-radius: 12px;
+}
+
+#seller-products-list .product button:hover {
+  background: #1d4ed8 !important;
+}
+
+/* عکس آگهی */
+#seller-products-list .product-image {
+  background: #17243b;
+  border: 1px solid #263b61;
+}
+/* تم آبی محصولات منتخب سل‌تک */
+
+#products .product {
+  background: #080d18 !important;
+  color: #ffffff !important;
+  border: 1px solid #263b61;
+  transition: .3s ease;
+}
+
+#products .product:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, .2);
+}
+
+#products .product h3 {
+  color: #ffffff !important;
+}
+
+#products .product p {
+  color: #cbd5e1 !important;
+}
+
+#products .product strong {
+  color: #60a5fa !important;
+}
+
+#products .product button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+#products .product button:hover {
+  background: #1d4ed8 !important;
+}
+
+#products .product-image {
+  background: #17243b !important;
+}/* تم آبی محصولات منتخب سل‌تک */
+
+#products .product {
+  background: #080d18 !important;
+  color: #ffffff !important;
+  border: 1px solid #263b61;
+  transition: .3s ease;
+}
+
+#products .product:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, .2);
+}
+
+#products .product h3 {
+  color: #ffffff !important;
+}
+
+#products .product p {
+  color: #cbd5e1 !important;
+}
+
+#products .product strong {
+  color: #60a5fa !important;
+}
+
+#products .product button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+#products .product button:hover {
+  background: #1d4ed8 !important;
+}
+
+#products .product-image {
+  background: #17243b !important;
+}
+/* دکمه جست‌وجوی آبی */
+#products .search-box button {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border: none !important;
+  transition: .3s ease;
+}
+
+#products .search-box button:hover {
+  background: #1d4ed8 !important;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, .3);
+}
