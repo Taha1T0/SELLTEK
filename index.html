@@ -83,52 +83,59 @@
 
     <div class="products">
       <article class="product">
-        <div class="product-image">🖱️</div>
-        <h3>موس گیمینگ</h3>
-        <p>طراحی ارگونومیک و دقیق</p>
-        <strong>۱,۲۹۰,۰۰۰ تومان</strong>
-        <button onclick="addToCart('موس گیمینگ')">افزودن به سبد</button>
-      </article>
+       
+    <div class="product-image">
+  <img src="images/razermouse.jpg" alt="موس گیمینگ Razer">
+</div>
+    <h3>موس گیمینگ</h3>
+    <p>طراحی ارگونومیک و دقیق</p>
+    <strong>۱,۲۹۰,۰۰۰ تومان</strong>
+    <button onclick="addToCart('موس گیمینگ')">افزودن به سبد</button>
+  </article>
 
-      <article class="product">
-        <div class="product-image">⌨️</div>
-        <h3>کیبورد مکانیکال</h3>
-        <p>تجربه تایپ حرفه‌ای</p>
-        <strong>۳,۸۵۰,۰۰۰ تومان</strong>
-        <button onclick="addToCart('کیبورد مکانیکال')">افزودن به سبد</button>
-      </article>
+  <article class="product">
+   <div class="product-image">
+  <img src="images/razerkeyboard.jpg" alt="کیبورد Razer">
+</div>
+    <h3>کیبورد مکانیکال</h3>
+    <p>تجربه تایپ حرفه‌ای</p>
+    <strong>۳,۸۵۰,۰۰۰ تومان</strong>
+    <button onclick="addToCart('کیبورد مکانیکال')">افزودن به سبد</button>
+  </article>
 
-      <article class="product">
-        <div class="product-image">🎧</div>
-        <h3>هدست گیمینگ</h3>
-        <p>صدای شفاف و طراحی جذاب</p>
-        <strong>۲,۴۵۰,۰۰۰ تومان</strong>
-        <button onclick="addToCart('هدست گیمینگ')">افزودن به سبد</button>
-      </article>
+  <article class="product">
+  <div class="product-image">
+    <img src="images/razerheadset.jpg" alt="هدست Razer">
+  </div>
+  <h3>هدست گیمینگ</h3>
+  <p>صدای شفاف و طراحی جذاب</p>
+  <strong>۲,۴۵۰,۰۰۰ تومان</strong>
+  <button onclick="addToCart('هدست گیمینگ')">افزودن به سبد</button>
+</article>
+  <article class="product">
+  <div class="product-image">
+    <img src="images/razercontroller.jpg" alt="دسته بازی Razer">
+  </div>
+  <h3>دسته بازی</h3>
+  <p>مناسب بازی‌های کامپیوتری</p>
+  <strong>۱,۹۵۰,۰۰۰ تومان</strong>
+  <button onclick="addToCart('دسته بازی')">افزودن به سبد</button>
+</article>
+</div>
+</section>
 
-      <article class="product">
-        <div class="product-image">🎮</div>
-        <h3>دسته بازی</h3>
-        <p>مناسب بازی‌های کامپیوتری</p>
-        <strong>۱,۹۵۰,۰۰۰ تومان</strong>
-        <button onclick="addToCart('دسته بازی')">افزودن به سبد</button>
-      </article>
-    </div>
-   </section>
+<!-- آگهی‌های فروشندگان -->
+<section id="seller-products" style="margin-top:50px">
+  <div class="section-title">
+    <h2>آگهی‌های فروشندگان</h2>
+    <p>جدیدترین محصولات ثبت‌شده در سل تک</p>
+  </div>
+  <div id="seller-products-list" class="products">
+    <p>هنوز محصولی ثبت نشده است.</p>
+  </div>
+</section>
 
-  <!-- آگهی‌های فروشندگان -->
-  <section id="seller-products" style="margin-top:50px">
-    <div class="section-title">
-      <h2>آگهی‌های فروشندگان</h2>
-      <p>جدیدترین محصولات ثبت‌شده در سل تک</p>
-    </div>
-
-    <div id="seller-products-list" class="products">
-      <p>هنوز محصولی ثبت نشده است.</p>
-    </div>
-  </section>
-
-  <section class="about" id="about">
+<section class="about" id="about">
     <h2>سل تک، انتخابی برای حرفه‌ای‌ها</h2>
     <p>ما به دنبال تجربه‌ای بهتر در دنیای تکنولوژی و گیمینگ هستیم.</p>
   </section>
@@ -150,31 +157,58 @@
     <h2>ورود به سل تک</h2>
     <p>برای ثبت آگهی و مدیریت محصولات وارد حساب شو.</p>
 
-    <label for="phone">شماره موبایل</label>
+    <label for="email">ایمیل</label>
+    <input
+      id="email"
+      type="email"
+      placeholder="example@email.com"
+      autocomplete="email"
+    >
 
-    <div class="phone-input">
-      <span>+98</span>
-      <input
-        id="phone"
-        type="tel"
-        placeholder="9123456789"
-        maxlength="10"
-        inputmode="numeric"
-      >
-    </div>
+    <label for="password">رمز عبور</label>
+    <input
+      id="password"
+      type="password"
+      placeholder="رمز عبور"
+      autocomplete="current-password"
+    >
 
-    <button class="send-code-btn" onclick="sendCode()">
-      دریافت کد تأیید
-    </button>
+    <button onclick="registerUser()">ثبت‌نام</button>
+    <button onclick="loginUser()">ورود</button>
 
     <p id="login-message"></p>
-    <input id="verify-code" type="number" placeholder="کد تأیید" style="display:none">
-<button id="verify-btn" onclick="verifyCode()" style="display:none">
-  تأیید و ورود
-</button>
   </div>
 </div>
 
-<script src="script.js"></script>
+
+
+<div class="modal" id="profile-modal" style="display:none">
+  <div class="modal-box">
+    <h2>تکمیل پروفایل</h2>
+    <p>برای ادامه، نام و نام خانوادگی خودت را وارد کن.</p>
+
+    <label for="first-name">نام</label>
+    <input
+      id="first-name"
+      type="text"
+      placeholder="نام"
+      autocomplete="given-name"
+    >
+
+    <label for="last-name">نام خانوادگی</label>
+    <input
+      id="last-name"
+      type="text"
+      placeholder="نام خانوادگی"
+      autocomplete="family-name"
+    >
+
+    <button onclick="saveProfile()">ذخیره و ادامه</button>
+
+    <p id="profile-message"></p>
+  </div>
+</div>
+
+<script type="module" src="/script.js"></script>
 </body>
 </html>

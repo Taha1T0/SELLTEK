@@ -1,6 +1,123 @@
 
+import { account } from "./src/appwrite.js";
+import { ID } from "appwrite";
+
 let cart = [];
-let testCode = "";
+
+function showLogin() {
+  document.getElementById("login-modal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("login-modal").style.display = "none";
+}
+
+async function registerUser() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 8) {
+    document.getElementById("login-message").textContent =
+      "ایمیل را وارد کن و رمز عبور حداقل ۸ کاراکتری انتخاب کن.";
+    return;
+  }
+
+  try {
+    document.getElementById("login-message").textContent =
+      "در حال ساخت حساب...";
+
+    await account.create({
+      userId: ID.unique(),
+      email,
+      password
+    });
+
+    await account.createEmailPasswordSession({
+      email,
+      password
+    });
+
+    document.getElementById("login-modal").style.display = "none";
+    document.getElementById("profile-modal").style.display = "flex";
+
+  } catch (error) {
+    document.getElementById("login-message").textContent =
+      "خطا: " + error.message;
+  }
+}
+
+async function loginUser() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  try {
+    document.getElementById("login-message").textContent =
+      "در حال ورود...";
+
+    await account.createEmailPasswordSession({
+      email,
+      password
+    });
+
+    const prefs = await account.getPrefs();
+
+    document.getElementById("login-modal").style.display = "none";
+
+    if (prefs.profileComplete === true) {
+      window.location.href = "dashboard.html";
+    } else {
+      document.getElementById("profile-modal").style.display = "flex";
+    }
+
+  } catch (error) {
+    document.getElementById("login-message").textContent =
+      "خطا: " + error.message;
+  }
+}
+
+async function saveProfile() {
+  const firstName = document.getElementById("first-name").value.trim();
+  const lastName = document.getElementById("last-name").value.trim();
+
+  if (!firstName || !lastName) {
+    document.getElementById("profile-message").textContent =
+      "نام و نام خانوادگی را وارد کن.";
+    return;
+  }
+
+  try {
+    await account.updateName({
+      name: firstName + " " + lastName
+    });
+
+    await account.updatePrefs({
+      firstName,
+      lastName,
+      profileComplete: true
+    });
+
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
+    document.getElementById("profile-message").textContent =
+      "خطا: " + error.message;
+  }
+}
+
+async function goToDashboard() {
+  try {
+    await account.get();
+    const prefs = await account.getPrefs();
+
+    if (prefs.profileComplete === true) {
+      window.location.href = "dashboard.html";
+    } else {
+      document.getElementById("profile-modal").style.display = "flex";
+    }
+  } catch {
+    showLogin();
+  }
+}
 
 function addToCart(productName) {
   cart.push(productName);
@@ -22,81 +139,38 @@ function showCart() {
     return;
   }
 
-  let message = "محصولات سبد خرید:\n\n";
-
-  cart.forEach((product, index) => {
-    message += (index + 1) + ". " + product + "\n";
-  });
-
-  alert(message);
+  alert("محصولات سبد خرید:\n\n" + cart.join("\n"));
 }
 
-// باز کردن پنجره ورود
-function showLogin() {
-  document.getElementById("login-modal").style.display = "flex";
-}
-
-// بستن پنجره ورود
-function closeLogin() {
-  document.getElementById("login-modal").style.display = "none";
-}
-
-// ارسال کد آزمایشی
-function sendCode() {
-  const phone = document.getElementById("phone").value.trim();
-  const message = document.getElementById("login-message");
-  const codeInput = document.getElementById("verify-code");
-  const verifyButton = document.getElementById("verify-btn");
-
-  if (!/^9\d{9}$/.test(phone)) {
-    message.textContent = "شماره موبایل معتبر وارد کن.";
-    return;
-  }
-
-  testCode = String(Math.floor(100000 + Math.random() * 900000));
-
-  codeInput.style.display = "block";
-  verifyButton.style.display = "block";
-
-  message.textContent = "کد آزمایشی ورود: " + testCode;
-}
-
-// تأیید کد و ورود
-function verifyCode() {
-  const enteredCode =
-    document.getElementById("verify-code").value.trim();
-
-  const message = document.getElementById("login-message");
-
-  if (enteredCode === testCode && testCode !== "") {
-    localStorage.setItem("takin_logged_in", "true");
-    message.textContent = "ورود موفق بود!";
-    window.location.href = "dashboard.html";
-  } else {
-    message.textContent = "کد اشتباه است. کد نمایش داده شده را دقیق وارد کن.";
-  }
-}
 function searchProducts() {
   const input = document.getElementById("searchInput");
+  if (!input) return;
+
   const query = input.value.trim().toLowerCase();
 
-  const products = document.querySelectorAll(
+  document.querySelectorAll(
     "#products .product, #seller-products-list .product"
-  );
-
-  products.forEach(product => {
-    const text = product.textContent.toLowerCase();
-
+  ).forEach(product => {
     product.style.display =
-      text.includes(query) ? "block" : "none";
+      product.textContent.toLowerCase().includes(query)
+        ? "block"
+        : "none";
   });
 }
 
-// جست‌وجوی زنده هنگام تایپ
-document.addEventListener("DOMContentLoaded", function() {
-  const input = document.getElementById("searchInput");
+window.showLogin = showLogin;
+window.closeLogin = closeLogin;
+window.registerUser = registerUser;
+window.loginUser = loginUser;
+window.saveProfile = saveProfile;
+window.goToDashboard = goToDashboard;
+window.addToCart = addToCart;
+window.showCart = showCart;
+window.searchProducts = searchProducts;
 
-  if (input) {
-    input.addEventListener("input", searchProducts);
-  }
+document.addEventListener("DOMContentLoaded", () => {
+  const input = document.getElementById("searchInput");
+  if (input) input.addEventListener("input", searchProducts);
 });
+
+console.log("SELLTEK AUTH READY");
